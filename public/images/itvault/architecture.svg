@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title">
+<title id="title">Web and Android share the Django API backed by PostgreSQL. Windows imports inventory through the API and writes checks to local SQLite.</title>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path fill="#4dd9eb" d="M0 0L6 3L0 6Z"/></marker></defs>
+<rect width="960" height="440" rx="20" fill="#0b1928"/>
+<g fill="#152c41" stroke="#385168"><rect x="32" y="38" width="272" height="95" rx="14"/><rect x="344" y="38" width="272" height="95" rx="14"/><rect x="656" y="38" width="272" height="95" rx="14"/>
+<rect x="32" y="202" width="584" height="86" rx="14" stroke="#4dd9eb"/><rect x="32" y="344" width="584" height="70" rx="14"/><rect x="656" y="344" width="272" height="70" rx="14"/></g>
+<g stroke="#4dd9eb" stroke-width="3" fill="none" marker-end="url(#a)">
+<path d="M168 136V198M480 136V198" marker-start="url(#a)"/><path d="M620 245H720V138"/><path d="M324 292V340" marker-start="url(#a)"/><path d="M844 136V340"/></g>
+<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" fill="white" font-size="24" font-weight="600">
+<text x="168" y="78">Web portal</text><text x="480" y="78">Android</text><text x="792" y="78">Windows Monitor</text><text x="324" y="239">Django REST API</text><text x="324" y="373">PostgreSQL</text><text x="792" y="373">SQLite</text>
+<g fill="#bad0e0" font-size="18" font-weight="400"><text x="168" y="108">Manage inventory</text><text x="480" y="108">Check assets on site</text><text x="792" y="108">Track availability</text><text x="324" y="267">Permissions and record scope</text><text x="324" y="398">Shared ERP records</text><text x="792" y="398">Local check history</text>
+<text x="679" y="280" fill="#4dd9eb">Manual</text><text x="679" y="302" fill="#4dd9eb">import</text><text x="844" y="237" fill="#4dd9eb" stroke="#0b1928" stroke-width="10" paint-order="stroke">Checks</text></g></g></svg>

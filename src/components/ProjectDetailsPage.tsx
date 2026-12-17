@@ -34,6 +34,7 @@ export const ProjectDetailsPage: React.FC<ProjectDetailsPageProps> = ({
 }) => {
   const currentIndex = projectsData.findIndex((p) => p.id === projectId);
   const project: ProjectItem = projectsData[currentIndex] || projectsData[0];
+  const showcase = project.showcase;
   const topology = project.topology;
   const topologyUrl = topology && `${import.meta.env.BASE_URL}${topology.image}`;
 
@@ -112,11 +113,21 @@ export const ProjectDetailsPage: React.FC<ProjectDetailsPageProps> = ({
             {project.summary}
           </p>
 
+          {showcase && (
+            <div className="flex flex-wrap gap-4 mb-8">
+              <a href={showcase.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-cyan-400 px-5 py-3 font-semibold text-slate-950 hover:bg-cyan-300">
+                Explore the read-only demo <ExternalLink size={16} />
+              </a>
+              <a href={showcase.repository} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full glass glass-hover px-5 py-3">
+                <Github size={18} /> GitHub showcase
+              </a>
+            </div>
+          )}
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 glass rounded-2xl shadow-sm">
             {project.metrics.map((m, idx) => (
               <div key={idx} className="flex flex-col">
-                <span className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                <span className="text-lg sm:text-2xl lg:text-3xl font-bold uppercase tracking-tight text-white">
                   {m.value}
                 </span>
                 <span className="font-mono text-xs uppercase tracking-wider text-[#627d98] mt-1">
@@ -162,6 +173,30 @@ export const ProjectDetailsPage: React.FC<ProjectDetailsPageProps> = ({
             </div>
           </div>
         </div>
+
+        {showcase && (
+          <section className="glass rounded-3xl p-5 sm:p-8 mb-12">
+            <h2 className="text-2xl font-bold uppercase tracking-tight">From registration to monitoring</h2>
+            <p className="my-4 max-w-3xl leading-relaxed text-[#a5b8c8]">
+              The read-only demo connects 50 employees, 58 assets, 10 vendors and five maintenance jobs. Follow a device across all three tabs. The product screenshots below use separate test records. Open any image for a closer look.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-[2.3fr_1fr] gap-6">
+              {[
+                ["web.png", "Web dashboard showing staff and device totals by category"],
+                ["mobile.png", "Android hardware tab showing a tagged memory module"],
+                ["architecture.svg", "Web and Android share the ERP API. Windows imports inventory and stores checks locally."],
+              ].map(([file, caption], index) => (
+                <figure key={file} className={index === 2 ? "sm:col-span-2" : ""}>
+                  <a href={import.meta.env.BASE_URL + "images/itvault/" + file} target="_blank" rel="noopener noreferrer">
+                    <img src={import.meta.env.BASE_URL + "images/itvault/" + file} alt={caption} loading="lazy"
+                      className={index === 1 ? "mx-auto w-full max-w-[260px] rounded-xl" : "w-full rounded-xl"} />
+                  </a>
+                  <figcaption className="mt-3 text-sm text-[#a5b8c8]">{caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         {topology && topologyUrl && (
           <section aria-labelledby="topology-heading" className="glass rounded-3xl p-5 sm:p-8 mb-12">
@@ -261,6 +296,15 @@ export const ProjectDetailsPage: React.FC<ProjectDetailsPageProps> = ({
               </div>
             </section>
 
+            {showcase && (
+              <section className="glass rounded-3xl p-8">
+                <h2 className="text-2xl font-bold uppercase tracking-tight mb-5">Possible future upgrades</h2>
+                <ul className="list-disc pl-5 space-y-3 text-[#a5b8c8] marker:text-cyan-400">
+                  {showcase.upgrades.map(item => <li key={item}>{item}</li>)}
+                </ul>
+              </section>
+            )}
+
             {/* Security, Compliance & Resilience */}
             <section className="glass rounded-3xl p-8 sm:p-10 shadow-sm">
               <div className="flex items-center gap-3 mb-6">
@@ -326,7 +370,7 @@ export const ProjectDetailsPage: React.FC<ProjectDetailsPageProps> = ({
                 </h3>
                 <p className="text-sm text-[#a5b8c8] leading-relaxed mb-6 font-light">
                   {project.sourcePrivate
-                    ? "A personal achievement in application architecture, full-stack development, and connected IT workflows. This case study showcases the work while keeping the source code private."
+                    ? "Open maintenance job JOB-001 in Web and select printer PR-001. Switch to Mobile to check its address, then open Desktop to inspect the simulated outage."
                     : project.githubUrl
                     ? "Explore project source code, documentation, and build instructions on GitHub."
                     : "The Packet Tracer project, topology, validation evidence, and runbooks will be linked here after the lab is uploaded to GitHub."}

@@ -13,6 +13,7 @@ export interface ProjectItem {
   scale: string;
   summary: string;
   githubUrl?: string;
+  showcase?: { repository: string; demo: string; upgrades: string[] };
   sourcePrivate?: boolean;
   isLab?: boolean;
   scaleNote?: string;
@@ -45,34 +46,53 @@ export const projectsData: ProjectItem[] = [
     id: "internal-inventory-erp",
     title: "ITVault ERP — IT Asset & Inventory Management",
     shortTitle: "ITVault ERP",
-    subtitle: "A Personal Full-Stack Project for Connected IT Operations",
+    subtitle: "A device form that changes with the equipment you register",
     category: "Enterprise Systems",
     badge: "Personal Full-Stack Project",
     status: "In Development",
     period: "Ongoing Personal Project",
     role: "Creator & Full-Stack Developer",
     organization: "Independent Personal Project",
-    scale: "Web Portal · Mobile Companion · Modular REST API",
-    scaleNote: "Docker Compose Deployment",
-    outcomesHeading: "Development Achievements",
+    scale: "Web portal · Android · Windows Monitor",
+    scaleNote: "Shared REST API · Local monitoring history",
+    outcomesHeading: "What ITVault Solves",
     securityHeading: "Access Control, Data Integrity & Recovery",
     summary:
-      "An independently designed and developed IT management platform connecting asset inventory, employee assignments, IP address management, software licensing, purchases, and maintenance. A React web portal and Expo mobile companion share a Django REST API and PostgreSQL data model.",
+      "I built ITVault to let administrators define device categories without writing a new form for each one. A laptop can have individually tracked memory modules, while a switch can require an IP address and support configuration backups.",
     sourcePrivate: true,
-    confidentiality: "Source code is kept private. This case study presents the project's capabilities, architecture, and development achievements.",
+    showcase: {
+      repository: "https://github.com/talha-m-m/itvault-showcase",
+      demo: "https://talha-m-m.github.io/itvault-showcase/",
+      upgrades: [
+        "Preview how category changes affect existing records before migrating their values.",
+        "Queue mobile stock checks offline and resolve conflicting edits on reconnect.",
+        "Turn a Windows Monitor incident into a maintenance request after operator review.",
+      ],
+    },
+    confidentiality: "The ERP source stays private. The public demo uses fictional records and runs entirely in your browser.",
     metrics: [
-      { label: "Application Clients", value: "Web + Mobile" },
-      { label: "Account Access Tiers", value: "3" },
-      { label: "Device List Queries*", value: "36 → 3" },
-      { label: "IP List Queries*", value: "136 → 3" },
+      { label: "Client apps", value: "3" },
+      { label: "Device forms", value: "Dynamic" },
+      { label: "ERP API", value: "Shared" },
+      { label: "Check history", value: "Local" },
     ],
     overview:
-      "ITVault ERP is my personal software engineering project, built to bring related IT workflows into a consistent workspace. I designed the data model, API, web interface, access controls, and deployment setup, alongside a mobile companion. The application links employees, devices, locations, network allocations, suppliers, purchase records, license assignments, and maintenance history.",
+      "ITVault connects configurable device records to procurement, assignments, network addresses, software licenses and maintenance.",
     problemStatement:
-      "IT records often live in separate spreadsheets and tools, making it difficult to trace who uses a device, where it belongs, which purchase supplied it, or how its network and license assignments have changed. I set out to model those relationships in one application while supporting shared equipment, scoped access, and maintainable data workflows.",
+      "A spreadsheet that works for laptops quickly fills with empty columns when printers and switches arrive. Free-text notes make individual parts difficult to trace. I wanted each category to define its own fields while keeping a common history for purchases, assignments and repairs.",
     solutionArchitecture:
-      "The React and TypeScript web portal uses Material UI and Tailwind CSS, while the React Native/Expo companion connects to the same Django REST Framework backend. PostgreSQL stores linked operational records. Docker Compose defines the database, Redis, Gunicorn API, and frontend services. The API enforces account permissions and department/location scope; the web application uses lazy-loaded routes, paginated tables, and database-aggregated dashboard summaries.",
+      "The React web portal and Expo Android app read and update the same PostgreSQL records through Django REST Framework. Windows Monitor manually imports devices visible to the signed-in account with active IP assignments. It runs checks while open and keeps settings and history in local SQLite.",
     keyFeatures: [
+      {
+        title: "Dynamic device creation",
+        description:
+          "Administrators define field labels, types, choices and defaults per category. Selecting a category builds the form and applies its IP, credential and backup settings. Allowed component types control which parts a technician can add.",
+      },
+      {
+        title: "Component tracking",
+        description:
+          "A memory module can carry its own asset tag, serial number and capacity. A technician can check those details from the Android hardware tab while standing beside the laptop.",
+      },
       {
         title: "Asset Inventory & Assignment History",
         description:
@@ -99,14 +119,13 @@ export const projectsData: ProjectItem[] = [
           "Stores manually uploaded device configuration versions outside public media storage. SHA-256 checks detect duplicate uploads and verify download integrity; authenticated downloads respect device scope and create activity records.",
       },
       {
-        title: "Web & Mobile Workspace",
+        title: "Windows availability monitoring",
         description:
-          "Pairs a browser-based management portal with a React Native/Expo mobile companion. Dashboard summaries, searchable lists, configurable organization data, and record detail workflows share the same backend.",
+          "Monitor groups devices by category, tracks outages and recoveries, and exports reports. A changed endpoint pauses monitoring until review.",
       },
     ],
     technicalHighlights: [
       "Designed a relational model spanning inventory, employees, network addressing, licensing, procurement, maintenance, and suppliers.",
-      "*Documented local profiling reduced device-list queries from 36 to 3 and IP-list queries from 136 to 3 for 20-row pages; these figures are development measurements, not concurrent-user capacity claims.",
       "Replaced dashboard-wide record downloads with scoped SQL summaries, batched related-object loading, and indexed list queries.",
       "Implemented lazy-loaded routes, debounced search, compact table responses, and a compressed static frontend served through a Node API proxy.",
     ],
@@ -117,15 +136,15 @@ export const projectsData: ProjectItem[] = [
       "Device configuration versions cannot be overwritten through the API; downloads verify checksums and use private, no-store cache headers.",
     ],
     businessImpact: [
-      "Built a connected IT operations platform across frontend, backend, database, mobile, and container deployment layers.",
-      "Modeled shared-device usage, assignment history, and linked procurement and maintenance records beyond a simple inventory list.",
-      "Implemented granular access rules consistently across API reads, writes, exports, and configuration downloads.",
-      "Improved data-loading efficiency with documented query reductions and regression coverage for scoped access, summaries, backup workflows, and record operations.",
+      "Reuse category definitions so each technician records the same specifications for similar equipment.",
+      "Trace a shared device across shifts and locations without losing its assignment history.",
+      "Follow a purchase through warranty events, replacement parts and maintenance.",
+      "Import eligible assets into Monitor without manually rebuilding an inventory list.",
     ],
     techStack: {
-      frontend: ["React", "TypeScript", "Material UI", "Tailwind CSS", "React Native", "Expo"],
+      frontend: ["React", "TypeScript", "Material UI", "Tailwind CSS", "React Native", "Expo", "C# / WPF"],
       backend: ["Python", "Django", "Django REST Framework", "Gunicorn"],
-      database: ["PostgreSQL", "Redis"],
+      database: ["PostgreSQL", "Redis", "SQLite"],
       infrastructure: ["Docker", "Docker Compose", "Node.js", "Vite"],
       security: ["JWT Authentication", "Scoped Permissions", "Activity Logs", "SHA-256 Integrity Checks"],
     },

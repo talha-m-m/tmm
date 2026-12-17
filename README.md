@@ -10,7 +10,7 @@ I work across network infrastructure, systems administration, and application de
 
 | Project | What it showcases | Technologies |
 | --- | --- | --- |
-| **ITVault ERP** | An independently built web and mobile platform for IT inventory, device assignments, IP address management, licensing, purchasing, and maintenance. Source code is private. | React, TypeScript, Django REST Framework, PostgreSQL, React Native, Expo |
+| [**ITVault ERP**](https://talha-m-m.github.io/tmm/#/project/internal-inventory-erp) | Configure device fields by category and follow assets from purchase to maintenance. [Explore the read-only demo](https://talha-m-m.github.io/itvault-showcase/) across Web, Mobile and Desktop or [view the GitHub showcase](https://github.com/talha-m-m/itvault-showcase). The ERP source is private. | React, TypeScript, Django REST Framework, PostgreSQL, React Native, Expo, C# / WPF, SQLite |
 | [**Auction Purchase Management System**](https://github.com/talha-m-m/AuctionPurchase) | A Windows application for tea auction purchases, garden accounts, Excel imports, and purchasing reports. | C#, .NET 8, WPF, SQLite |
 | [**Three-Branch Enterprise WAN Lab**](https://github.com/talha-m-m/three-branch-enterprise-wan-lab) | A Packet Tracer lab connecting Dhaka, Chattogram, and Sylhet, with documented failover and server access tests. | Cisco IOS, Packet Tracer, OSPF, GRE/IPsec, VLANs, ACLs |
 
