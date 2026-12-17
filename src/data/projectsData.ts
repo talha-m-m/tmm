@@ -46,19 +46,19 @@ export const projectsData: ProjectItem[] = [
     id: "internal-inventory-erp",
     title: "ITVault ERP — IT Asset & Inventory Management",
     shortTitle: "ITVault ERP",
-    subtitle: "A device form that changes with the equipment you register",
+    subtitle: "Managing IT assets across multiple sister concerns",
     category: "Enterprise Systems",
-    badge: "Personal Full-Stack Project",
-    status: "In Development",
-    period: "Ongoing Personal Project",
+    badge: "Full-Stack ERP",
+    status: "In Use",
+    period: "In use across multiple sites",
     role: "Creator & Full-Stack Developer",
-    organization: "Independent Personal Project",
+    organization: "Multiple sister concerns",
     scale: "Web portal · Android · Windows Monitor",
     scaleNote: "Shared REST API · Local monitoring history",
-    outcomesHeading: "What ITVault Solves",
+    outcomesHeading: "What I achieved",
     securityHeading: "Access Control, Data Integrity & Recovery",
     summary:
-      "I built ITVault to let administrators define device categories without writing a new form for each one. A laptop can have individually tracked memory modules, while a switch can require an IP address and support configuration backups.",
+      "I built ITVault to manage inventory, licenses and IP addresses across our sister concerns and track each device from purchase through repair.",
     sourcePrivate: true,
     showcase: {
       repository: "https://github.com/talha-m-m/itvault-showcase",
@@ -77,9 +77,9 @@ export const projectsData: ProjectItem[] = [
       { label: "Check history", value: "Local" },
     ],
     overview:
-      "ITVault connects configurable device records to procurement, assignments, network addresses, software licenses and maintenance.",
+      "I built ITVault to manage IT operations across our sister concerns in one place. It brings together asset inventory, employee records, software licenses, purchases, maintenance history and IP assignments for both local VLANs and public addresses.\n\nWhen I open a laptop’s record, I can see which RAM modules, storage drives and battery are installed, check their current status and see how many times each component has been upgraded or replaced.\n\nI use the Android app to audit equipment at remote sites. On Windows, I use ITVault Monitor to check whether servers, network video recorders (NVRs) and IP cameras are online.",
     problemStatement:
-      "A spreadsheet that works for laptops quickly fills with empty columns when printers and switches arrive. Free-text notes make individual parts difficult to trace. I wanted each category to define its own fields while keeping a common history for purchases, assignments and repairs.",
+      "During a site audit, I needed to know who had a device, what we originally purchased and what had changed since then. A laptop could keep the same asset tag through several memory upgrades and battery replacements. I needed a way to trace those changes across locations while keeping purchases, licenses and network assignments tied to the right sister concern.",
     solutionArchitecture:
       "The React web portal and Expo Android app read and update the same PostgreSQL records through Django REST Framework. Windows Monitor manually imports devices visible to the signed-in account with active IP assignments. It runs checks while open and keeps settings and history in local SQLite.",
     keyFeatures: [
@@ -136,10 +136,10 @@ export const projectsData: ProjectItem[] = [
       "Device configuration versions cannot be overwritten through the API; downloads verify checksums and use private, no-store cache headers.",
     ],
     businessImpact: [
-      "Reuse category definitions so each technician records the same specifications for similar equipment.",
-      "Trace a shared device across shifts and locations without losing its assignment history.",
-      "Follow a purchase through warranty events, replacement parts and maintenance.",
-      "Import eligible assets into Monitor without manually rebuilding an inventory list.",
+      "I brought inventory, employee assignments, licenses, purchasing and maintenance records together across our sister concerns.",
+      "I can trace each component from installation through upgrades and replacements, even when the device keeps its original asset tag.",
+      "I can check equipment against its inventory record on my phone during remote site audits.",
+      "I can review outages and recoveries for critical devices from the Windows app.",
     ],
     techStack: {
       frontend: ["React", "TypeScript", "Material UI", "Tailwind CSS", "React Native", "Expo", "C# / WPF"],

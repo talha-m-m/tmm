@@ -10,7 +10,7 @@ I work across network infrastructure, systems administration, and application de
 
 | Project | What it showcases | Technologies |
 | --- | --- | --- |
-| [**ITVault ERP**](https://talha-m-m.github.io/tmm/#/project/internal-inventory-erp) | Configure device fields by category and follow assets from purchase to maintenance. [Explore the read-only demo](https://talha-m-m.github.io/itvault-showcase/) across Web, Mobile and Desktop or [view the GitHub showcase](https://github.com/talha-m-m/itvault-showcase). The ERP source is private. | React, TypeScript, Django REST Framework, PostgreSQL, React Native, Expo, C# / WPF, SQLite |
+| [**ITVault ERP**](https://talha-m-m.github.io/tmm/#/project/internal-inventory-erp) | I built ITVault to manage IT records across multiple sister concerns, track component replacements, audit remote sites and monitor critical devices. [Explore the read-only demo](https://talha-m-m.github.io/itvault-showcase/) across Web, Mobile and Desktop or [view the GitHub showcase](https://github.com/talha-m-m/itvault-showcase). The ERP source is private. | React, TypeScript, Django REST Framework, PostgreSQL, React Native, Expo, C# / WPF, SQLite |
 | [**Auction Purchase Management System**](https://github.com/talha-m-m/AuctionPurchase) | A Windows application for tea auction purchases, garden accounts, Excel imports, and purchasing reports. | C#, .NET 8, WPF, SQLite |
 | [**Three-Branch Enterprise WAN Lab**](https://github.com/talha-m-m/three-branch-enterprise-wan-lab) | A Packet Tracer lab connecting Dhaka, Chattogram, and Sylhet, with documented failover and server access tests. | Cisco IOS, Packet Tracer, OSPF, GRE/IPsec, VLANs, ACLs |
 

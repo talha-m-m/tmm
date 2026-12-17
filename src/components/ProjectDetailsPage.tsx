@@ -109,8 +109,8 @@ export const ProjectDetailsPage: React.FC<ProjectDetailsPageProps> = ({
             {project.subtitle}
           </p>
 
-          <p className="text-base sm:text-lg text-[#a5b8c8] max-w-4xl leading-relaxed border-l-2 border-[#06b6d4] pl-6 font-light mb-10">
-            {project.summary}
+          <p className="text-base sm:text-lg text-[#a5b8c8] max-w-4xl leading-relaxed whitespace-pre-line border-l-2 border-[#06b6d4] pl-6 font-light mb-10">
+            {showcase ? project.overview : project.summary}
           </p>
 
           {showcase && (
@@ -363,7 +363,7 @@ export const ProjectDetailsPage: React.FC<ProjectDetailsPageProps> = ({
               <div className="relative z-10">
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#06b6d4] mb-3">
                   {project.sourcePrivate ? <Shield className="w-4 h-4" /> : <Github className="w-4 h-4" />}
-                  <span>{project.sourcePrivate ? "Personal Project Showcase" : "GitHub Repository"}</span>
+                  <span>{project.sourcePrivate ? "Project Showcase" : "GitHub Repository"}</span>
                 </div>
                 <h3 className="text-2xl font-bold uppercase tracking-tight mb-3 text-white">
                   {project.sourcePrivate ? "Independently Built" : project.githubUrl ? "Explore Code & Repositories" : "Repository Coming Soon"}
